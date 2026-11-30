@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayesha Moosa | Zoology & Molecular Biology Portfolio</title>
+  
+  <!-- Google Fonts: Elegant Scientific & Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fira+Code:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js for Research Visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      /* Classy Ecology & Biotechnology Palette */
+      --bg-page: #F0F4F1;
+      --bg-card: #FFFFFF;
+      --deep-emerald: #0B251F;
+      --forest-dark: #133E35;
+      --slate-teal: #265045;
+      --accent-gold: #D4AF37;
+      --accent-gold-light: #F4E8C1;
+      --sage-muted: #84A98C;
+      --sage-light: #E2EBE4;
+      --text-main: #1C2826;
+      --text-muted: #4A5D58;
+      --border-dark: #133E35;
+      --border-subtle: #D1DED5;
+      --sticky-bg: #FEF9C3;
+      --sticky-border: #EAB308;
+      
+      --shadow-card: 0 10px 25px -5px rgba(11, 37, 31, 0.08), 0 8px 10px -6px rgba(11, 37, 31, 0.05);
+      --shadow-elevated: 0 20px 30px -10px rgba(11, 37, 31, 0.15);
+      
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'Fira Code', monospace;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-page);
+      background-image: 
+        radial-gradient(rgba(19, 62, 53, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(132, 169, 140, 0.12) 1px, var(--bg-page) 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .doodle-bg-layer {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floating-doodle {
+      position: absolute;
+      opacity: 0.15;
+      filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.05));
+      animation: floatSlow 14s ease-in-out infinite alternate;
+    }
+    @keyframes floatSlow {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-18px) rotate(5deg); }
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 37, 31, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 0.9rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+    .brand-logo svg {
+      width: 34px; height: 34px;
+      stroke: var(--accent-gold);
+      transition: transform 0.4s ease;
+    }
+    .brand-logo:hover svg {
+      transform: rotate(180deg) scale(1.08);
+    }
+    .brand-subtitle {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--accent-gold);
+      display: block;
+      margin-top: -2px;
+      letter-spacing: 1px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px;
+      border-radius: 40px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .nav-tabs button {
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 9px 18px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: #E0EBE5;
+      cursor: pointer;
+      border-radius: 30px;
+      transition: all 0.25s ease;
+    }
+    .nav-tabs button:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFF;
+      transform: translateY(-1px);
+    }
+    .nav-tabs button.active {
+      background: var(--accent-gold);
+      color: var(--deep-emerald);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* MAIN CONTAINER */
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .tab-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .tab-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ELEGANT CARD LAYOUT */
+    .paper-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 3rem 2.5rem 2.5rem 2.5rem;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    /* TOP CORNER STICKY NOTE - RELOCATED OUT OF INTRO/TEXT OVERLAP */
+    .sticky-note-container {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .sticky-note {
+      background: var(--sticky-bg);
+      border: 1px solid var(--sticky-border);
+      border-radius: 4px;
+      width: 320px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 4px 8px 18px rgba(0,0,0,0.08);
+      transform: rotate(1.5deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .sticky-note::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 35%;
+      width: 50px;
+      height: 18px;
+      background: rgba(212, 175, 55, 0.4);
+      transform: rotate(-3deg);
+      backdrop-filter: blur(2px);
+    }
+    .sticky-note:hover {
+      transform: rotate(0deg) scale(1.02);
+      box-shadow: 6px 12px 24px rgba(0,0,0,0.12);
+    }
+    .sticky-quote {
+      font-family: var(--font-hand);
+      font-size: 1.3rem;
+      line-height: 1.3;
+      color: #332701;
+      font-weight: 700;
+    }
+    .sticky-author {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-align: right;
+      margin-top: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--forest-dark);
+    }
+    .sticky-hint {
+      font-size: 0.65rem;
+      text-align: center;
+      margin-top: 8px;
+      color: #854D0E;
+      font-weight: 500;
+      border-top: 1px dashed rgba(234, 179, 8, 0.4);
+      padding-top: 4px;
+    }
+
+    /* ABOUT ME HERO SECTION */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .hero-avatar-area { 
+      text-align: center; 
+    }
+    /* INCREASED IMAGE SIZE */
+    .hero-avatar-frame {
+      width: 350px; 
+      height: 440px;
+      margin: 0 auto;
+      border: 4px solid var(--forest-dark);
+      border-radius: 18px;
+      background: var(--slate-teal);
+      padding: 10px;
+      box-shadow: 0 16px 32px rgba(11, 37, 31, 0.18);
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .hero-avatar-frame:hover {
+      transform: translateY(-4px);
+    }
+    .hero-avatar-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .hero-badge {
+      position: absolute;
+      bottom: -16px; 
+      right: 15px;
+      left: 15px;
+      background: var(--deep-emerald);
+      color: var(--accent-gold);
+      border: 1.5px solid var(--accent-gold);
+      padding: 8px 16px;
+      border-radius: 30px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+      letter-spacing: 0.5px;
+    }
+    
+    .hero-bio h1 {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      line-height: 1.15;
+      color: var(--deep-emerald);
+      margin-bottom: 0.4rem;
+    }
+    .hero-tagline {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--slate-teal);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-tagline::before {
+      content: '';
+      display: inline-block;
+      width: 12px; height: 12px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+    }
+    .hero-p {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 1.8rem;
+    }
+    .hero-quote {
+    font-size: 1rem;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: #013f2d;
+    margin-bottom: 2.4rem;
+    line-height: 1.9;
+    font-weight: 500;
+    animation: fadeIn 1.2s ease-in-out;
+}
+
+.hero-quote::before {
+    content: "✦ ";
+    color: #013f2d;
+}
+
+.hero-quote::after {
+    content: " ✦";
+    color: #013f2d;
+}
+    .pill-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 1.5rem; }
+    .pill {
+      background: var(--sage-light);
+      border: 1px solid var(--sage-muted);
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--forest-dark);
+      transition: all 0.2s ease;
+    }
+    .pill:hover {
+      background: var(--forest-dark);
+      color: #FFF;
+      border-color: var(--forest-dark);
+    }
+
+    /* EDUCATION CARDS */
+    .edu-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--forest-dark);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s ease;
+    }
+    .edu-card:hover { transform: translateX(4px); }
+
+    /* RESEARCH VISUALIZATIONS & CHARTS */
+    .research-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .chart-container {
+      background: #FFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-card);
+    }
+    .research-card {
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--accent-gold);
+      background: #FFF;
+      border-radius: 12px;
+      padding: 1.6rem;
+      position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .research-card h4 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--deep-emerald);
+      margin-bottom: 0.5rem;
+    }
+
+
+    /* ZnO CHARTS + PLANKTON */
+    .znochart-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    .znochart-title { font-family:var(--font-serif); color:var(--deep-emerald); text-align:center; margin-bottom:.5rem; }
+    .plankton-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.5rem; align-items:stretch; }
+    .plankton-squares { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .plankton-sq { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; aspect-ratio:1/1; border:2px dashed var(--sage-muted); border-radius:12px; background:var(--sage-light); cursor:pointer; overflow:hidden; color:var(--forest-dark); transition:all .2s ease; }
+    .plankton-sq:hover { border-color:var(--deep-emerald); transform:translateY(-2px); }
+    .plankton-sq img { display:none; position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .plankton-sq.has-img img { display:block; }
+    .plankton-sq.has-img .plankton-plus, .plankton-sq.has-img .plankton-hint { display:none; }
+    .plankton-plus { font-size:2rem; line-height:1; }
+    .plankton-hint { font-family:var(--font-mono); font-size:.75rem; margin-top:4px; }
+    .plankton-name { margin-top:6px; text-align:center; font-size:.85rem; font-style:italic; color:var(--text-muted); min-height:1.3em; outline:none; }
+    .plankton-desc { border:1px solid var(--border-subtle); border-radius:12px; padding:1rem 1.1rem; min-height:260px; line-height:1.7; font-size:.92rem; color:var(--text-muted); background:#FFFEFA; outline:none; }
+    .plankton-desc { white-space:pre-wrap; }
+    .plankton-sq { cursor:default; }
+    .plankton-sq:hover { transform:none; border-color:var(--sage-muted); }
+    .plankton-sq.has-img { border-style:solid; }
+    @media (max-width:800px){ .znochart-grid, .plankton-layout { grid-template-columns:1fr; } }
+
+    /* PORTFOLIO GALLERY FILTERS & CARDS */
+    .portfolio-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 2rem;
+      background: var(--bg-page);
+      padding: 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+    }
+    .filter-btn {
+      background: #FFF;
+      border: 1px solid var(--border-subtle);
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      color: var(--forest-dark);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--forest-dark);
+      color: #FFF;
+      border-color: var(--forest-dark);
+      box-shadow: 0 4px 10px rgba(19, 62, 53, 0.2);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.8rem;
+    }
+    .portfolio-item {
+      background: #FFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .portfolio-item:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-elevated);
+    }
+    .portfolio-img-box {
+      height: 200px;
+      background: var(--sage-light);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .portfolio-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .portfolio-item:hover .portfolio-img-box img {
+      transform: scale(1.08);
+    }
+    .portfolio-info {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .portfolio-tag-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--deep-emerald);
+      background: var(--accent-gold-light);
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+
+    /* JOURNAL SECTION */
+    .journal-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .journal-entry {
+      background: #FFF;
+      border: 1px solid var(--border-subtle);
+      border-left: 6px solid var(--forest-dark);
+      border-radius: 14px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .journal-entry:hover { 
+      transform: translateX(8px);
+      box-shadow: var(--shadow-elevated);
+    }
+    .journal-entry h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      color: var(--deep-emerald);
+      margin: 6px 0 8px 0;
+    }
+    .journal-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    /* FUN FACTS & FLIP CARDS */
+    .fun-contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+    .flip-card-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .flip-card {
+      background-color: transparent;
+      height: 150px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%; height: 100%;
+      text-align: center;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+    .flip-card-front { 
+      background: var(--sage-light); 
+      color: var(--deep-emerald); 
+      font-weight: 700; 
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+    }
+    .flip-card-back { 
+      background: var(--deep-emerald); 
+      color: #FFF; 
+      transform: rotateY(180deg); 
+      font-size: 0.9rem; 
+      line-height: 1.4; 
+    }
+
+    /* FORM STYLING */
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-weight: 600; font-size: 0.9rem; color: var(--forest-dark); }
+    .form-control {
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      background: #FFF;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: var(--forest-dark);
+      box-shadow: 0 0 0 3px rgba(19, 62, 53, 0.1);
+    }
+
+    .btn-sketch {
+      background: var(--forest-dark);
+      color: #FFF;
+      border: none;
+      padding: 12px 24px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(19, 62, 53, 0.25);
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-sketch:hover {
+      background: var(--deep-emerald);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(19, 62, 53, 0.35);
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--deep-emerald);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* LIGHTBOX: full view of a clicked image */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1500;
+      background: rgba(11, 37, 31, 0.93);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 1.5rem; cursor: zoom-out;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 96vw; max-height: 86vh; object-fit: contain;
+      border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); background: #FFF;
+    }
+    .lightbox-cap { color: #FFF; margin-top: 14px; font-size: 0.95rem; text-align: center; max-width: 90vw; }
+    .lightbox-close {
+      position: absolute; top: 14px; right: 22px; background: none; border: none;
+      color: #FFF; font-size: 2.4rem; line-height: 1; cursor: pointer;
+    }
+    .portfolio-img-box img, .detail-fig img { cursor: zoom-in; }
+
+    /* WORK IN PROGRESS (new) */
+    .wip-intro { color: var(--text-muted); margin: -0.4rem 0 1.8rem 0; line-height: 1.6; }
+    .wip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .wip-card { background: #FFF; border: 1px solid var(--border-subtle); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); display: flex; flex-direction: column; }
+    .wip-img-box { position: relative; height: 220px; background: var(--sage-light); display: flex; align-items: center; justify-content: center; }
+    .wip-img-ph { font-size: 2.4rem; opacity: 0.5; }
+    .wip-img-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+    .wip-thumbs { display: flex; gap: 8px; padding: 10px 14px 0 14px; flex-wrap: wrap; }
+    .wip-thumb { width: 62px; height: 62px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-subtle); cursor: zoom-in; }
+    .wip-body { padding: 1.3rem 1.4rem 1.5rem 1.4rem; display: flex; flex-direction: column; gap: 8px; }
+    .wip-status { align-self: flex-start; background: var(--accent-gold-light); color: var(--deep-emerald); border: 1px solid var(--accent-gold); border-radius: 20px; padding: 3px 12px; font-size: 0.75rem; font-weight: 700; }
+    .wip-title { font-family: var(--font-serif); font-size: 1.3rem; color: var(--deep-emerald); line-height: 1.3; }
+    .wip-period { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+    .wip-brief { color: var(--text-main); line-height: 1.6; font-size: 0.95rem; }
+    .wip-details { color: var(--text-muted); line-height: 1.6; font-size: 0.88rem; white-space: pre-line; }
+    .wip-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+
+    /* MODAL POPUP */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(11, 37, 31, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-content {
+      background: #FFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      max-width: 650px;
+      width: 100%;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 22px;
+      background: none; border: none;
+      font-size: 1.8rem; cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      background: var(--deep-emerald);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 14px 24px;
+      border-radius: 30px;
+      box-shadow: var(--shadow-elevated);
+      font-weight: 600;
+      z-index: 2000;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s ease;
+    }
+    .toast-msg.show { transform: translateY(0); opacity: 1; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--deep-emerald);
+      color: #A3B8B0;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+
+    /* ACADEMICS & PROJECTS (new) */
+    .ap-subtitle { font-family: var(--font-serif); font-size: 1.5rem; color: var(--deep-emerald); margin: 2.2rem 0 1rem 0; }
+    .ap-subtitle:first-of-type { margin-top: 0; }
+    .ap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+    .ap-link-btn {
+      background: none; border: none; padding: 0; margin-top: 10px;
+      font-family: var(--font-sans); font-weight: 700; font-size: 0.9rem;
+      color: var(--forest-dark); cursor: pointer; text-decoration: underline;
+      text-decoration-color: var(--accent-gold); text-underline-offset: 4px;
+    }
+    .ap-link-btn:hover { color: var(--deep-emerald); }
+    .skill-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .skill-pill { display: inline-flex; align-items: center; gap: 8px; }
+    .skill-pill .skill-x {
+      display: none; background: none; border: none; cursor: pointer;
+      font-size: 1rem; line-height: 1; color: inherit; padding: 0;
+    }
+    body.edit-on .skill-pill .skill-x { display: inline; }
+    .edit-only { display: none; }
+    body.edit-on .edit-only { display: flex; }
+    .skill-add { gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+    .skill-add .form-control { padding: 8px 14px; min-width: 220px; }
+    .detail-back { margin-bottom: 1.2rem; }
+    .detail-text { font-size: 1rem; line-height: 1.75; color: var(--text-muted); min-height: 120px; white-space: pre-wrap; }
+    .upload-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.2rem 0; }
+    .upload-row input[type=file] { display: none; }
+    .detail-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1rem; }
+    .detail-fig { border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px; background: #FFF; box-shadow: var(--shadow-card); }
+    .detail-fig img { width: 100%; border-radius: 8px; display: block; }
+    .detail-fig figcaption { font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; }
+    .detail-docs { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }
+    .detail-docs li { background: var(--bg-page); border: 1px solid var(--border-subtle); border-left: 4px solid var(--forest-dark); border-radius: 10px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .detail-docs a { color: var(--forest-dark); font-weight: 600; word-break: break-all; }
+    .item-x { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; display: none; }
+    body.edit-on .item-x { display: inline; }
+    .edit-note { font-size: 0.85rem; color: #854D0E; background: var(--sticky-bg); border: 1px dashed var(--sticky-border); border-radius: 8px; padding: 8px 12px; margin-top: 1rem; }
+
+    /* CONTACT LINKS (new) */
+    .contact-links { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 1px solid var(--border-subtle); }
+    .contact-links h3 { font-family: var(--font-serif); font-size: 1.5rem; color: var(--deep-emerald); margin-bottom: 1rem; }
+    .contact-links-grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      background: var(--sage-light); border: 1px solid var(--sage-muted); color: var(--forest-dark);
+      padding: 10px 18px; border-radius: 30px; font-weight: 700; font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .contact-link:hover { background: var(--forest-dark); color: #FFF; border-color: var(--forest-dark); transform: translateY(-2px); }
+    .contact-link.cv { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--deep-emerald); }
+    .contact-link.cv:hover { background: var(--deep-emerald); color: var(--accent-gold); }
+
+
+    /* MY JOURNEY: an intentionally imperfect interdisciplinary path */
+    .journey-section {
+      margin: 2.8rem 0 2.6rem;
+      padding: 2rem 1.7rem 1.8rem;
+      border: 1px solid #D9D8C8;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 8% 12%, rgba(49, 218, 145, 0.648) 0 2px, transparent 3px),
+        linear-gradient(135deg, #0f5132, #257c54 58%, #1a563a);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      position: relative;
+    }
+    .journey-kicker {
+      color: #f9f9f6;
+      font: 600 .72rem var(--font-mono);
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin-bottom: .55rem;
+    }
+    .journey-heading {
+      color:  #f0fdec;
+      font: 700 2rem var(--font-serif);
+      margin-bottom: .55rem;
+    }
+    .journey-intro {
+      max-width: 790px;
+       color: #f0fdec;
+      line-height: 1.7;
+      font-size: .96rem;
+    }
+    .journey-art {
+      width: 100%; height: auto; display: block;
+      margin: 1.25rem 0 .35rem; overflow: visible;
+    }
+    .journey-path {
+      fill: none; stroke: #0fb93f; stroke-width: 3.2;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 5 3 13 4 2 5;
+    }
+    .journey-path-echo {
+      fill: none; stroke: #e2fb01; stroke-width: 1.4;
+      stroke-linecap: round; opacity: .75; stroke-dasharray: 2 7 11 4;
+    }
+    .journey-node { fill: #2da80e; stroke: #008526; stroke-width: 3; }
+    .journey-node-core { fill: #eeeb04; }
+    .journey-label-line { stroke: #d7fd31; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .journey-label-title {
+      fill: #f4f4f4; font: 700 15px var(--font-serif); text-anchor: middle;
+    }
+    .journey-label-detail {
+      fill: #eef5f1; font: 12px var(--font-mono); text-anchor: middle;
+    }
+    .journey-label-index {
+      fill: #def605; font: 700 14px var(--font-mono); text-anchor: middle;
+      letter-spacing: 1px;
+    }
+    .journey-note {
+      margin-top: .7rem; padding: 1rem 1.2rem;
+      border-left: 3px solid #C39B32; background: rgba(20, 123, 85, 0.46);
+      color: #eae7e7; font: italic 1.15rem/1.5 var(--font-hand);
+    }
+    .journey-note strong { color: #e3e6e0; font-style: normal; }
+    @media (max-width: 700px) {
+      .journey-section { padding: 1.35rem 1rem; }
+      .journey-heading { font-size: 1.65rem; }
+      .journey-art { margin-top: .8rem; }
+      .journey-label-title { font-size: 18px; }
+      .journey-label-detail { font-size: 14px; }
+      .journey-label-index { font-size: 13px; }
+    }
+
+    @media (max-width: 960px) { .ap-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 960px) {
+      header { flex-direction: column; gap: 1rem; }
+      .nav-tabs { flex-wrap: wrap; justify-content: center; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-avatar-frame { width: 100%; max-width: 340px; height: 400px; }
+      .sticky-note-container { justify-content: center; }
+      .research-grid, .fun-contact-grid { grid-template-columns: 1fr; }
+      .flip-card-container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND DECORATIVE ELEMENTS -->
+  <div class="doodle-bg-layer" id="doodleBg">
+    <svg class="floating-doodle" style="top: 12%; left: 3%; width: 80px;" viewBox="0 0 100 200" fill="none" stroke="#133E35" stroke-width="2">
+      <path d="M20,10 Q80,50 20,90 T20,170" />
+      <path d="M80,10 Q20,50 80,90 T80,170" />
+    </svg>
+    <svg class="floating-doodle" style="top: 70%; right: 3%; width: 100px; animation-delay: -4s;" viewBox="0 0 100 100" fill="none" stroke="#84A98C" stroke-width="2">
+      <circle cx="50" cy="50" r="40" stroke-dasharray="8 4"/>
+      <circle cx="50" cy="50" r="20"/>
+    </svg>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <a href="#" class="brand-logo" onclick="switchTab('about')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+      <div>
+        <span>AYESHA MOOSA</span>
+        <span class="brand-subtitle">RESEARCH INTERN • Zoology & Molecular Biology</span>
+      </div>
+    </a>
+
+    <ul class="nav-tabs">
+      <li><button id="tab-btn-about" class="active" onclick="switchTab('about')">About Me</button></li>
+      <li><button id="tab-btn-working" onclick="switchTab('working')">Work in Progress </button></li>
+      <li><button id="tab-btn-academics" onclick="switchTab('academics')">Academics & Projects</button></li>
+      <li><button id="tab-btn-research" onclick="switchTab('research')">Research & Analytics</button></li>
+      <li><button id="tab-btn-portfolio" onclick="switchTab('portfolio')">Photo Gallery</button></li>
+      <li><button id="tab-btn-journal" onclick="switchTab('journal')">Journal / Notes</button></li>
+      <li><button id="tab-btn-contact" onclick="switchTab('contact')">Bio Facts & Contact</button></li>
+    </ul>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main>
+
+    <!-- TAB 1: ABOUT ME -->
+    <section id="tab-about" class="tab-section active">
+
+      <!-- STICKY NOTE CORNER WRAPPER - POSITIONED AS A SIDE FEATURE (NO OVERLAP WITH TEXT) -->
+      <div class="sticky-note-container">
+        <div class="sticky-note" onclick="cycleQuote()" title="Click to read insights from influential scientists!">
+          <div class="sticky-quote" id="quoteText">"In nature nothing exists alone."</div>
+          <div class="sticky-author" id="quoteAuthor">— Rachel Carson</div>
+          <div class="sticky-hint">✨ Click note for next scientific quote</div>
+        </div>
+      </div>
+
+      <div class="paper-card">
+        <div class="hero-grid">
+          <!-- ENLARGED HERO PORTRAIT -->
+          <div class="hero-avatar-area">
+            <div class="hero-avatar-frame">
+              <img src="my-photo.jpg" alt="Ayesha Moosa Portrait" onerror="this.src='https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'">
+              <div class="hero-badge">Zoology & Molecular Biology</div>
+            </div>
+          </div>
+
+          <div class="hero-bio">
+
+    <div class="hero-quote">
+        "Perhaps the most meaningful way to understand nature is not to change how it works, 
+        but to discover why it works the way it does."
+    </div>
+
+    <h1>Hi, I'm Ayesha Moosa 👋</h1>
+
+    <div class="hero-tagline">
+        Research Intern || Zoology || Molecular Biology
+    </div>
+
+    <p class="hero-p">
+      Welcome to my Interactive Research Space!
+
+I'm an MSc Zoology (Oceanography) graduate exploring the fascinating intersections of marine science, nanotechnology, and molecular research.
+
+From studying marine ecosystems to exploring nature-inspired nanomaterials and cellular responses, my journey is driven by curiosity about the interconnectedness of life and science.
+    </strong>I believe some of the most fascinating discoveries happen when we look beyond disciplinary boundaries and see nature as one interconnected system.</strong>
+
+This space brings together my research, ideas, experiments, and the questions that inspire me to explore further.
+
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: WORK IN PROGRESS (what I am working on now) -->
+    <section id="tab-working" class="tab-section">
+      <div class="paper-card">
+        <h2 class="section-title">Work in Progress</h2>
+        <p class="wip-intro">What I am working on right now: current projects, and Assays.</p>
+        <div class="wip-grid" id="workingList"></div>
+      </div>
+    </section>
+
+    <!-- TAB: ACADEMICS & PROJECTS -->
+    <section id="tab-academics" class="tab-section">
+      <div class="paper-card">
+
+        <!-- LIST VIEW -->
+        <div id="apList">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1.5rem;">
+            <h2 class="section-title" style="margin-bottom:0;">Academics & Projects</h2>
+            
+          </div>
+
+          <h3 class="ap-subtitle">Academics</h3>
+          <div>
+            <div class="edu-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-family:var(--font-serif); font-size:1.1rem; color:var(--deep-emerald);">MSc Zoology – Oceanography</strong>
+                <span class="pill" style="background:var(--forest-dark); color:var(--accent-gold);">CGPA: 9.8</span>
+              </div>
+              <div style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">The Institute of Science | Dr Homi Bhabha State University</div>
+              <button class="ap-link-btn" onclick="openDetail('thesis')">Explain my thesis in detail</button>
+            </div>
+            <div class="edu-card" style="margin-bottom:0;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-family:var(--font-serif); font-size:1.1rem; color:var(--deep-emerald);">BSc Life Science</strong>
+                <span class="pill" style="background:var(--slate-teal); color:#FFF;">CGPA: 7.26</span>
+              </div>
+              <div style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">Sophia College (Autonomous) | Mumbai University</div>
+            </div>
+          </div>
+
+
+          <!-- MY JOURNEY: the winding line of an interdisciplinary path -->
+          <section class="journey-section" aria-labelledby="journeyHeading">
+            <div class="journey-kicker">A path shaped by curiosity, not a straight line</div>
+            <h3 class="journey-heading" id="journeyHeading">My Journey</h3>
+            <p class="journey-intro">
+              My academic path has moved through plants, animals, field study, analytical science and cellular research.
+              Each turn introduced a different way of asking questions. What may look like an unconventional route
+              has gradually grown into an interdisciplinary way of seeing biology.
+            </p>
+
+            <svg class="journey-art" viewBox="0 0 1200 390" role="img" aria-label="Eight academic and research milestones labelled directly beside the dots of an irregular winding path, ending in a flower">
+              <path class="journey-path-echo" d="M22 194 C70 152 95 230 145 190 S220 157 275 197 S355 233 405 185 S480 152 535 194 S615 233 665 189 S745 155 800 195 S875 229 930 185 S1010 157 1065 192"/>
+              <path class="journey-path" d="M18 199 C45 139 93 233 145 189 C184 156 220 229 275 195 C315 167 360 233 405 186 C449 145 489 228 535 193 C581 159 619 232 665 190 C708 152 755 229 800 195 C846 159 885 229 930 186 C970 155 1017 220 1068 192"/>
+
+              <!-- 01: label above the first dot -->
+              <path class="journey-label-line" d="M75 190 L75 119"/>
+              <text x="75" y="25" class="journey-label-index">01</text>
+              <text x="75" y="47" class="journey-label-title">BSc Life Sciences</text>
+              <text x="75" y="66" class="journey-label-detail"><tspan x="75">Vermicompost project</tspan><tspan x="75" dy="16">&amp; plant morphology</tspan></text>
+
+              <!-- 02: label below the path -->
+              <path class="journey-label-line" d="M174 181 L174 270"/>
+              <text x="174" y="294" class="journey-label-index">02</text>
+              <text x="174" y="316" class="journey-label-title">MSc Zoology</text>
+              <text x="174" y="335" class="journey-label-detail"><tspan x="174">A wider study of animal</tspan><tspan x="174" dy="16">life &amp; ecosystems</tspan></text>
+
+              <!-- 03 -->
+              <path class="journey-label-line" d="M322 196 L322 119"/>
+              <text x="322" y="25" class="journey-label-index">03</text>
+              <text x="322" y="47" class="journey-label-title">Nature Trails</text>
+              <text x="322" y="66" class="journey-label-detail"><tspan x="322">Oceanography</tspan><tspan x="322" dy="16">shorewalks</tspan></text>
+
+              <!-- 04 -->
+              <path class="journey-label-line" d="M470 180 L470 270"/>
+              <text x="470" y="294" class="journey-label-index">04</text>
+              <text x="470" y="316" class="journey-label-title">SIES College</text>
+              <text x="470" y="335" class="journey-label-detail"><tspan x="470">Bioanalytical</tspan><tspan x="470" dy="16">Department internship</tspan></text>
+
+              <!-- 05 -->
+              <path class="journey-label-line" d="M618 211 L618 119"/>
+              <text x="618" y="25" class="journey-label-index">05</text>
+              <text x="618" y="47" class="journey-label-title">Haffkine</text>
+              <text x="618" y="66" class="journey-label-detail"><tspan x="618">RT-PCR</tspan><tspan x="618" dy="16">training</tspan></text>
+
+              <!-- 06 -->
+              <path class="journey-label-line" d="M766 195 L766 270"/>
+              <text x="766" y="294" class="journey-label-index">06</text>
+              <text x="766" y="316" class="journey-label-title">Zoo Internship</text>
+              <text x="766" y="335" class="journey-label-detail"><tspan x="766">Winter study of</tspan><tspan x="766" dy="16">animal behaviour</tspan></text>
+
+              <!-- 07 -->
+              <path class="journey-label-line" d="M914 186 L914 119"/>
+              <text x="914" y="25" class="journey-label-index">07</text>
+              <text x="914" y="47" class="journey-label-title">MSc Thesis</text>
+              <text x="914" y="66" class="journey-label-detail"><tspan x="914">Green-synthesized zinc</tspan><tspan x="914" dy="16">nanoparticles</tspan></text>
+
+              <!-- 08 -->
+              <path class="journey-label-line" d="M1068 192 L1068 270"/>
+              <text x="1045" y="294" class="journey-label-index">08 · CURRENT</text>
+              <text x="1045" y="316" class="journey-label-title">Haffkine Institute</text>
+              <text x="1045" y="335" class="journey-label-detail"><tspan x="1045">Biochemistry apprenticeship</tspan><tspan x="1045" dy="16">iron estimation · MTT assay</tspan></text>
+
+              <g transform="translate(1130 190)" fill="none" stroke="#c4ed0d" stroke-width="2.3" stroke-linecap="round">
+                <path d="M0 0 C-12 -21 -8 -34 0 -37 C9 -33 12 -20 0 0 C18 -15 31 -13 35 -4 C32 7 18 12 0 0 C17 12 18 26 9 32 C-2 32 -10 19 0 0 C-17 14 -31 11 -35 2 C-32 -9 -17 -12 0 0 C-13 -19 -9 -32 0 -37"/>
+                <circle cx="0" cy="0" r="7" fill="#fcf40d"/>
+                <path d="M0 8 C-2 27 -8 37 -19 48 M-8 32 C-20 24 -29 25 -35 31 M-7 34 C5 26 15 28 20 34" stroke="#008526"/>
+                <path d="M-19 48 C-27 42 -30 36 -28 30 M20 34 C25 28 27 22 24 17" stroke="#008526"/>
+              </g>
+              <text x="1115" y="260" fill="#fcfced" font-family="Caveat, cursive" font-size="18" text-anchor="middle">still unfolding</text>
+              <g>
+                <circle class="journey-node" cx="75" cy="190" r="8"/><circle class="journey-node-core" cx="75" cy="190" r="3"/>
+                <circle class="journey-node" cx="174" cy="181" r="8"/><circle class="journey-node-core" cx="174" cy="181" r="3"/>
+                <circle class="journey-node" cx="322" cy="196" r="8"/><circle class="journey-node-core" cx="322" cy="196" r="3"/>
+                <circle class="journey-node" cx="470" cy="180" r="8"/><circle class="journey-node-core" cx="470" cy="180" r="3"/>
+                <circle class="journey-node" cx="618" cy="211" r="8"/><circle class="journey-node-core" cx="618" cy="211" r="3"/>
+                <circle class="journey-node" cx="766" cy="195" r="8"/><circle class="journey-node-core" cx="766" cy="195" r="3"/>
+                <circle class="journey-node" cx="914" cy="186" r="8"/><circle class="journey-node-core" cx="914" cy="186" r="3"/>
+                <circle class="journey-node" cx="1068" cy="192" r="8"/><circle class="journey-node-core" cx="1068" cy="192" r="3"/>
+              </g>
+            </svg>
+
+            <p class="journey-note">
+              <strong>Not every meaningful path is a straight one.</strong> Sometimes the detours, unexpected interests
+              and imperfect decisions are what allow a unique pattern to bloom.
+            </p>
+          </section>
+
+                    <h3 class="ap-subtitle">Projects</h3>
+          <div class="ap-grid">
+            <div class="research-card">
+              <h4>Green Synthesized Zinc Oxide Nanoparticles using <em>Costus igneus</em></h4>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin:8px 0; line-height:1.6;">
+                Characterization of eco-friendly ZnO nanoparticles and evaluation of their antibacterial applications.
+              </p>
+              <button class="ap-link-btn" onclick="openDetail('project1')">Explain this project in detail</button>
+            </div>
+            <div class="research-card">
+              <h4>Assessing the efficacy of vermicompost and chemical fertilizer in growth dynamics of 
+microgreens| Sophia College</h4>
+              <p style="font-size:0.92rem; color:var(--text-muted); margin:8px 0; line-height:1.6;">
+                Study of biological properties and growth effects on plants and soil under grey water treatment.
+              </p>
+              <button class="ap-link-btn" onclick="openDetail('project2')">Explain this project in detail</button>
+            </div>
+          </div>
+
+          <h3 class="ap-subtitle">Technical Skills</h3>
+          <div class="skill-wrap" id="skillWrap"></div>
+        </div>
+
+        <!-- DETAIL VIEW -->
+        <div id="apDetail" style="display:none;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:1.2rem;">
+            <button class="btn-sketch detail-back" onclick="closeDetail()">← Back to Academics & Projects</button>
+          </div>
+          <h2 class="section-title detail-title" id="detailTitle" style="margin-bottom:1rem;"></h2>
+          <div class="detail-text" id="detailText"></div>
+
+          <h3 class="ap-subtitle" style="font-size:1.25rem;">Graphs & Figures</h3>
+          <div class="detail-figs" id="detailFigs"></div>
+
+          <h3 class="ap-subtitle" style="font-size:1.25rem;">Documents</h3>
+          <ul class="detail-docs" id="detailDocs"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- TAB 2: RESEARCH -->
+    <section id="tab-research" class="tab-section">
+      <div class="paper-card">
+        <h2 class="section-title">Academic Research Projects & Analytics</h2>
+        <div class="chart-container" style="margin-bottom:2rem;">
+          <h3 style="color:var(--deep-emerald); font-family:var(--font-serif); margin-bottom: 0.5rem;">Antibacterial Evaluation of ZnO G and ZnO C (Well Diffusion Method)</h3>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom: 1rem;">
+            Zone of inhibition (cm) against <em>Pseudomonas</em>, <em>Bacillus</em>, <em>E. coli</em> and <em>S. aureus</em> at 25, 50, 75 and 100 µg, compared with the standard antibiotic (Ab). Bars show the mean of replicates; error bars show the range of the readings.
+          </p>
+          <div class="znochart-grid">
+            <div><h4 class="znochart-title">ZnO G</h4><canvas id="znoGChart" height="260"></canvas></div>
+            <div><h4 class="znochart-title">ZnO C</h4><canvas id="znoCChart" height="260"></canvas></div>
+          </div>
+        </div>
+
+        <div class="chart-container plankton-box">
+          <h3 style="color:var(--deep-emerald); font-family:var(--font-serif); margin-bottom: 0.5rem;">Plankton Species Found in Water</h3>
+          <div class="plankton-layout">
+            <div class="plankton-squares" id="plSquares"></div>
+            <div class="plankton-desc" id="plDesc"></div>
+          </div>
+        </div>
+        </div>
+
+        
+            
+            </p>
+          </div>
+          <div class="research-card" style="margin-top:1.2rem;">
+            <h4>DNA Extraction and Gel Electrophoresis Analysis | Sophia College</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin: 8px 0; line-height:1.6;">
+              Extracted genomic DNA from plant and animal tissues and executed 3 sets of Agarose Gel Electrophoresis.
+            </p>
+          </div>
+          <div class="research-card" style="margin-top:1.2rem;">
+            <h4>Study of Biological Properties & Growth Effects of Plants & Soil under Grey Water Treatment | Sophia College</h4>
+            <p style="font-size:0.92rem; color:var(--text-muted); margin: 8px 0; line-height:1.6;">
+              Analyzed water and soil chemical properties and botanical growth parameters under grey water treatment regimens.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHOTO GALLERY -->
+    <section id="tab-portfolio" class="tab-section">
+      <div class="paper-card">
+        <h2 class="section-title">A Life in Observation Through My Lens</h2>
+        <p style="margin-bottom:1.5rem; color:var(--text-muted);">
+         A collection of moments, discoveries, and little wonders.
+        </p>
+
+        <!-- Category Filters -->
+        <div class="portfolio-filter">
+          <button class="filter-btn active" onclick="filterGallery('all', event)">All Photos (48)</button>
+          <button class="filter-btn" onclick="filterGallery('marine', event)">Marine Organisms (15) 🌊</button>
+          <button class="filter-btn" onclick="filterGallery('insect', event)">Insects & Entomology (13) 🦗</button>
+          <button class="filter-btn" onclick="filterGallery('bts', event)">Behind The Scenes (5) 🧪</button>
+          <button class="filter-btn" onclick="filterGallery('molbio', event)">Biology (6) 🔬</button>
+          <button class="filter-btn" onclick="filterGallery('life', event)">Life in Academia (7) 🎓</button>
+        </div>
+
+        <!-- Dynamic Grid -->
+        <div class="portfolio-grid" id="mainGalleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: JOURNAL -->
+    <section id="tab-journal" class="tab-section">
+      <div class="paper-card">
+        <h2 class="section-title">Field Notes & Scientific Journal</h2>
+        <div class="journal-list">
+          <article class="journal-entry" onclick="openModal('Green Nanotechnology & Aquatic Health', 'Detailed observations on plant-mediated nanoparticle synthesis, eco-toxicity testing, and sustainable biological assays...')">
+            <div class="journal-meta">LAB REFLECTIONS • NANOBIOLOGY</div>
+            <h3>Why Green Synthesis Matters for Marine & Aquatic Health</h3>
+            <p style="color:var(--text-muted); font-size:0.95rem; line-height:1.6;">Exploring how botanical extracts replace hazardous chemical reducing agents in producing antibacterial Zn and Mg nanoparticles...</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: FUN FACTS + CONTACT -->
+    <section id="tab-contact" class="tab-section">
+      <div class="paper-card">
+        <h2 class="section-title">Bio-Confessions & Get In Touch</h2>
+        <div class="fun-contact-grid">
+          <div class="flip-card-container">
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front"><span>What made you fall in love at first sight with biology?</span></div>
+                <div class="flip-card-back"><p>Seeing my own buccal cheek cells under a microscope! They were so beautiful!! </p></div>
+              </div>
+            </div>
+            <div class="flip-card">
+              <div class="flip-card-inner">
+                <div class="flip-card-front"><span>What’s your biggest secret lab crime?</span></div>
+                <div class="flip-card-back"><p>Accidentally breathing too close to my petri dish and growing a fuzzy mold instead of my actual sample.</p></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <form class="contact-form" onsubmit="handleFormSubmit(event)">
+              <div class="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" class="form-control" placeholder="Your name" required>
+              </div>
+              <div class="form-group">
+                <label>Your Email:</label>
+                <input type="email" name="email" class="form-control" placeholder="So I can reply to you" required>
+              </div>
+              <div class="form-group">
+                <label>Your Message:</label>
+                <textarea name="message" class="form-control" rows="4" placeholder="Inquire about research collaborations or academic projects..." required></textarea>
+              </div>
+              <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+              <button type="submit" id="contactBtn" class="btn-sketch" style="margin-top:8px;">Lets Connect</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- CONNECT LINKS: replace the placeholder values below with your real details -->
+        <div class="contact-links">
+          <h3>Connect with me</h3>
+          <div class="contact-links-grid">
+            <a class="contact-link" href="mailto:moosaayesha99@gmail.com">Email</a>
+            
+
+            <a class="contact-link" href="https://rb.gy/vze0sq" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="contact-link cv" href="Ayesha_Moosa_CV.pdf" download>⬇️ Download CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- IMAGE LIGHTBOX (full view) -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()" title="Close">&times;</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+
+  <!-- POPUP MODAL -->
+  <div class="modal-overlay" id="customModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h2 id="modalTitle" style="color:var(--deep-emerald); font-family:var(--font-serif); margin-bottom:1rem;">Modal Title</h2>
+      <div id="modalBody" style="line-height:1.6; color:var(--text-muted);">Modal body content...</div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toast">Message sent to Ayesha Moosa! 🌊</div>
+
+  <footer>
+    <p>© 2026 Ayesha Moosa • Research Portfolio in Zoology & Molecular Biology</p>
+  </footer>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    /* 1. SCIENTIST QUOTES (DIVERSE FIELD OF SCIENTISTS) */
+    const scientificQuotes = [
+      { quote: '"In nature nothing exists alone."', author: 'Rachel Carson (Ecology)' },
+      { quote: '"It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change."', author: 'Charles Darwin (Evolutionary Biology)' },
+      { quote: '"One sometimes finds what one is not looking for."', author: 'Alexander Fleming (Microbiology & Antibiotics)' },
+      { quote: '"Nothing in life is to be feared, it is only to be understood."', author: 'Marie Curie (Physics & Chemistry)' },
+      { quote: '"Science and everyday life cannot and should not be separated."', author: 'Rosalind Franklin (Molecular Biology & DNA Structure)' },
+      { quote: '"Somewhere, something incredible is waiting to be known."', author: 'Carl Sagan (Astrophysics & Ocean Cosmos)' },
+      { quote: '"My scientific studies have provided me with great gratification; and I am convinced that it will not be long before the whole world acknowledges the result of my work."', author: 'Gregor Mendel (Genetics & Botany)' },
+      { quote: '"What you do makes a difference, and you have to decide what kind of difference you want to make."', author: 'Jane Goodall (Ethology & Conservation)' },
+      { quote: '"Far and away the greatest threat to the ocean, and thus to ourselves, is ignorance."', author: 'Sylvia Earle (Oceanography)' },
+      { quote: '"The sea, once it casts its spell, holds one in its net of wonder forever."', author: 'Jacques Cousteau (Marine Exploration)' }
+    ];
+    let quoteIdx = 0;
+    function cycleQuote() {
+      quoteIdx = (quoteIdx + 1) % scientificQuotes.length;
+      document.getElementById('quoteText').innerText = scientificQuotes[quoteIdx].quote;
+      document.getElementById('quoteAuthor').innerText = '— ' + scientificQuotes[quoteIdx].author;
+    }
+
+    /* 2. MASTER GALLERY DATA ARRAY (48 ITEMS) */
+    const galleryItems = [
+      { category: 'marine', name: 'Blue Button Jellyfish', img: 'marine1.jpg', tag: 'Hydrozoa' },
+{ category: 'marine', name: 'Bombay Dorid', img: 'marine2.jpg', tag: 'Mollusca' },
+{ category: 'marine', name: 'Brittle Star', img: 'marine3.jpg', tag: 'Echinodermata' },
+{ category: 'marine', name: 'Bobtail Squid', img: 'marine4.jpg', tag: 'Cephalopoda' },
+{ category: 'marine', name: 'Maroon Rock Crab', img: 'marine5.jpg', tag: 'Crustacea' },
+{ category: 'marine', name: 'Striated Red Porcelain Crab', img: 'marine6.jpg', tag: 'Crustacea' },
+{ category: 'marine', name: 'Arabian Cowry', img: 'marine7.jpg', tag: 'Mollusca' },
+{ category: 'marine', name: 'Marbled Octopus', img: 'marine8.jpg', tag: 'Cephalopoda' },
+{ category: 'marine', name: 'Green Button Polyps', img: 'marine9.jpg', tag: 'Cnidaria' },
+{ category: 'marine', name: 'Sea Slug (Elysia)', img: 'marine10.jpg', tag: 'Mollusca' },
+{ category: 'marine', name: 'Marine Snail', img: 'marine11.jpg', tag: 'Mollusca' },
+{ category: 'marine', name: 'Pistol Shrimp', img: 'marine12.jpg', tag: 'Crustacea' },
+{ category: 'marine', name: 'Common Blenny', img: 'marine13.gif', tag: 'Annelida' },
+{ category: 'marine', name: 'Octopus', img: 'marine14.gif', tag: 'Cephalopoda' },
+{ category: 'marine', name: 'Hermit crab', img: 'marine15.gif', tag: 'Crustacea' },
+
+      { category: 'insect', name: 'Common picture wing', img: 'insect1.jpg', tag: 'Odonata' },
+      { category: 'insect', name: 'Two striped jumping spider', img: 'insect2.jpg', tag: 'Arachnid' },
+      { category: 'insect', name: 'potter wasp', img: 'insect3.jpg', tag: 'Hymenoptera' },
+      { category: 'insect', name: 'Common Tiger butterfly', img: 'insect4.jpg', tag: 'Lepidoptera' },
+      { category: 'insect', name: 'Chocolate Pansy', img: 'insect5.jpg', tag: 'Lepidoptera' },
+      { category: 'insect', name: 'Garden cross spider', img: 'insect6.jpg', tag: 'Arachnid' },
+      { category: 'insect', name: 'Orchard spider', img: 'insect7.jpg', tag: 'Arachnid' },
+      { category: 'insect', name: 'Signature Spider', img: 'insect8.jpg', tag: 'Arachnid' },
+      { category: 'insect', name: 'Garden Tent web spider', img: 'insect9.jpg', tag: 'Arachnid' },
+      { category: 'insect', name: 'Rufous legged grasshopper', img: 'insect10.jpg', tag: 'Orthoptera' },
+      { category: 'insect', name: 'Green shield bug', img: 'insect11.jpg', tag: 'Hemiptera' },
+      { category: 'insect', name: 'Green Lacewing', img: 'insect12.jpg', tag: 'Neuroptera.' },
+      { category: 'insect', name: 'Wandering Violin Mantis', img: 'insect13.jpg', tag: 'Diptera' },
+      
+
+      { category: 'bts', name: 'Fun Moments', img: 'bts1.jpg', tag: 'Lab Work' },
+      { category: 'bts', name: 'Failure - part of Research', img: 'bts2.jpg', tag: 'Gel Electrophoresis' },
+      { category: 'bts', name: 'End-of-day cleanup', img: 'bts3.jpg', tag: 'Science aftermath' },
+      { category: 'bts', name: 'Field visit to observe migratory birds', img: 'bts4.jpg', tag: 'Lesser Flamingo' },
+      { category: 'bts', name: 'Stabilizing ZnO NPs (and my sanity)', img: 'bts5.jpg', tag: 'Experiment Setup' },
+
+      { category: 'molbio', name: 'Agarose Gel Electrophoresis Runs', img: 'bio1.jpg', tag: 'PAGE Gel' },
+      { category: 'molbio', name: 'Salivary Gland of Chyronomous larvae', img: 'bio2.jpg', tag: 'Polythene chromosome' },
+      { category: 'molbio', name: 'Chick Embryo (43 hrs developmental stage)', img: 'bio3.jpg', tag: 'Microscopy' },
+      { category: 'molbio', name: 'Zebrafish embryo (53 hrs developmental stage)', img: 'bio4.jpg', tag: 'Developmental Biology' },
+      { category: 'molbio', name: 'Conventional PCR', img: 'bio5.jpg', tag: 'Genomic DNA' },
+      { category: 'molbio', name: 'C. elegans', img: 'bio6.jpg', tag: 'synchronized worm population' },
+
+      { category: 'life', name: 'Class of MSc Zoology 2026', img: 'life1.jpg', tag: 'Batch Memories' },
+      { category: 'life', name: 'Extracurriculars and scientific communication', img: 'life2.jpg', tag: 'Beyond Academics' },
+      { category: 'life', name: 'Nature Trails', img: 'life3.jpg', tag: 'Nature Exploration' },
+      { category: 'life', name: 'Presentations', img: 'life4.jpg', tag: 'Knowledge Sharing' },
+      { category: 'life', name: 'Learning in Biology Lab', img: 'life5.jpg', tag: 'Practical Learning' },
+      { category: 'life', name: 'MSc Zoology – A Journey of Learning, Research & Togetherness', img: 'life6.jpg', tag: 'Thesis Milestone' },
+      { category: 'life', name: 'Sophia College - Where Women Learn, Lead & Inspire', img: 'life7.jpg', tag: 'Women in Science' }
+    ];
+
+    /* 3. RENDER GALLERY CARDS */
+    function renderGallery(items) {
+      const grid = document.getElementById('mainGalleryGrid');
+      grid.innerHTML = items.map(item => `
+        <div class="portfolio-item">
+          <div class="portfolio-img-box">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" title="Click to enlarge" onclick="openLightbox(this.src, this.alt)" onerror="this.src='https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=400&q=80'">
+          </div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag-badge">${item.tag}</span>
+            <h3 style="font-family:var(--font-serif); font-size:1.15rem; margin:2px 0 6px 0; color:var(--deep-emerald);">${item.name}</h3>
+            <button class="btn-sketch" style="padding: 6px 14px; font-size:0.8rem; margin-top:auto;" 
+                    onclick="openModal('${item.name}', '${item.tag}')">
+              View Info 📖
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* FILTER FUNCTION FOR GALLERY */
+    function filterGallery(cat, evt) {
+      const btns = document.querySelectorAll('.portfolio-filter .filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      if (evt) evt.target.classList.add('active');
+
+      if (cat === 'all') {
+        renderGallery(galleryItems);
+      } else {
+        const filtered = galleryItems.filter(item => item.category === cat);
+        renderGallery(filtered);
+      }
+    }
+
+    /* TAB SWITCHING logic */
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.add('active');
+      document.getElementById('tab-btn-' + tabId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* INITIALIZE CHARTS AND GALLERY ON LOAD */
+    window.addEventListener('DOMContentLoaded', () => {
+      renderGallery(galleryItems);
+      renderSkills();
+      renderWorking();
+
+const ZNO_DATA = {"G": {"Pseudomonas": [[0.9, 1, 1], [1.3, 1.1, 1.3], [1.5, 1.6, 1.5], [1.9, 1.7, 1.9], [2, 2.2, 1.9]], "Bacillus": [[1.2, 1.3, 1.2], [1.5, 1.6, 1.6], [1.7, 1.8, 1.9], [2, 1.9, 2.1], [2.2, 2, 2]], "E. coli": [[1.2], [1.6], [1.8], [2], [2]], "S. aureus": [[1.5], [1.7], [1.8], [1.9], [2]]}, "C": {"Pseudomonas": [[1.5, 1.3, 1.5], [1.8, 1.7, 1.9], [2, 1.9, 1.7], [2.3, 2, 2.4], [2, 2, 2.1]], "Bacillus": [[1.5, 1.4, 1.4], [1.9, 1.7, 1.9], [2, 2, 1.9], [2.1, 2.2, 2.3], [2, 1.9, 2]], "E. coli": [[1.2, 1.1, 1.2], [1.5, 1.5, 1.7], [1.7, 1.8, 1.8], [2, 2, 1.9], [2.5, 2, 2]], "S. aureus": [[1, 1.1, 1.3], [1.5, 1.4, 1.5], [1.8, 1.8, 1.7], [1.9, 2, 1.8], [2.5, 2.5, 2]]}};
+      const rangeBars = {
+        id: 'rangeBars',
+        afterDatasetsDraw(chart) {
+          const c = chart.ctx;
+          chart.data.datasets.forEach((ds, i) => {
+            const meta = chart.getDatasetMeta(i);
+            meta.data.forEach((bar, j) => {
+              const r = ds.ranges[j]; if (!r || r[0] === r[1]) return;
+              const x = bar.x, yT = chart.scales.y.getPixelForValue(r[1]), yB = chart.scales.y.getPixelForValue(r[0]);
+              c.save(); c.strokeStyle = '#333'; c.lineWidth = 1;
+              c.beginPath(); c.moveTo(x, yT); c.lineTo(x, yB);
+              c.moveTo(x-3, yT); c.lineTo(x+3, yT); c.moveTo(x-3, yB); c.lineTo(x+3, yB);
+              c.stroke(); c.restore();
+            });
+          });
+        }
+      };
+      function buildZnoChart(canvasId, key) {
+        const colors = ['#133E35', '#84A98C', '#D4AF37', '#B5651D'];
+        const mean = a => +(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2);
+        const datasets = Object.keys(ZNO_DATA[key]).map((sp, i) => ({
+          label: sp,
+          data: ZNO_DATA[key][sp].map(mean),
+          ranges: ZNO_DATA[key][sp].map(a => [Math.min(...a), Math.max(...a)]),
+          backgroundColor: colors[i], borderRadius: 3
+        }));
+        new Chart(document.getElementById(canvasId).getContext('2d'), {
+          type: 'bar',
+          data: { labels: ['25', '50', '75', '100', 'Ab'], datasets },
+          plugins: [rangeBars],
+          options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              x: { title: { display: true, text: 'Concentration (µg)' } },
+              y: { min: 0, max: 3, title: { display: true, text: 'Zone of inhibition (cm)' } }
+            }
+          }
+        });
+      }
+      buildZnoChart('znoGChart', 'G');
+      buildZnoChart('znoCChart', 'C');
+      renderPlankton();
+    });
+
+
+    /* =====================================================================
+       EDIT EVERYTHING BELOW IN THE CODE (nothing is edited on the page).
+       After changing text or adding image/PDF files to your repo folder,
+       commit and push, and the live site updates for everyone.
+       Put text between the backticks ` `. Put file names in quotes, and keep
+       the files in the same folder as this HTML file.
+       ===================================================================== */
+
+    /* 1. TECHNICAL SKILLS: add or remove names in this list */
+    const SKILLS = [
+      'DNA Extraction', 'Agarose Gel Electrophoresis', 'PAGE Gel Analysis',
+      'UV-Vis Spectrophotometry', 'Microscopy & Histology',
+      'Green Nanoparticle Synthesis', 'Antibacterial Assays'
+    ];
+
+    /* 2. "EXPLAIN IN DETAIL" PAGES (thesis + the two projects)
+       text: write the full explanation (blank lines make new paragraphs)
+       figs: graphs/images, e.g. { file: 'thesis_fig1.png', caption: 'Figure 1: ...' }
+       docs: PDFs/documents, e.g. { file: 'thesis.pdf', name: 'Thesis (PDF)' } */
+    const DETAIL_CONTENT = {
+      thesis: {
+        title: `My Thesis`,
+        text: ``,
+        figs: [
+          // { file: 'thesis_fig1.png', caption: 'Figure 1: ...' },
+        ],
+        docs: [
+          // { file: 'thesis.pdf', name: 'Thesis (PDF)' },
+        ]
+      },
+      project1: {
+        title: `Green Synthesized Zinc and Magnesium Nanoparticles using Costus igneus`,
+        text: ``,
+        figs: [
+           { file: 'graph1.png', caption: 'Figure 1: Graph of synthesized nanoparticles' }
+        ],
+        docs: []
+      },
+      project2: {
+        title: `Plants & Soil under Grey Water Treatment`,
+        text: ``,
+        figs: [''],
+        docs: []
+      }
+    };
+
+    /* 3. PLANKTON SECTION (Research tab)
+       img: photo file name in your repo, e.g. 'plankton1.jpg' (leave '' to show an empty square)
+       name: species name */
+    const PLANKTON = {
+      items: [
+        { img: 'plk1.jpg', name: `Dunaliella` },
+        { img: 'plk2.jpg', name: `Rhopalodia` },
+        { img: 'plk3.jpg', name: `Rotifer` },
+        { img: 'plk4.jpg', name: `Gonyaulax ` }
+      ],
+      description: `This study explored plankton diversity in a freshwater ecosystem in the Mumbai suburb through seasonal sampling and microscopic identification. The investigation focused on documenting plankton composition and understanding its relationship with changing environmental conditions. Among the recorded plankton, Dunaliella, Rhopalodia, Rotifer and Gonyaulax were of particular interest.
+
+Alongside plankton identification, the study examined physicochemical aspects of water, including pH, temperature, dissolved oxygen, turbidity and nutrient availability. Dissolved oxygen and primary productivity were further assessed using the Light and Dark Bottle method. The observations provided insights into the biological productivity of the water body and indicated possible nutrient enrichment and organic pollution. The study highlighted how microscopic organisms can serve as useful indicators of freshwater ecosystem health.`
+    };
+
+    /* ===================== DISPLAY CODE (no need to edit) ===================== */
+    function esc(t) { const d = document.createElement('div'); d.innerText = t; return d.innerHTML; }
+
+    function renderPlankton() {
+      document.getElementById('plSquares').innerHTML = PLANKTON.items.map((it, i) =>
+        '<div class="plankton-item"><div class="plankton-sq' + (it.img ? ' has-img' : '') + '">' +
+        '<span class="plankton-plus">+</span><span class="plankton-hint">Photo ' + (i + 1) + '</span>' +
+        (it.img ? '<img src="' + esc(it.img) + '" alt="' + esc(it.name || 'Plankton species ' + (i + 1)) + '" onerror="this.parentNode.classList.remove(\'has-img\'); this.remove();">' : '') +
+        '</div><div class="plankton-name">' + esc(it.name) + '</div></div>').join('');
+      const d = document.getElementById('plDesc');
+      d.innerText = PLANKTON.description || 'Description coming soon.';
+    }
+
+    function renderSkills() {
+      document.getElementById('skillWrap').innerHTML = SKILLS.map(k =>
+        '<span class="pill skill-pill">' + esc(k) + '</span>').join('');
+    }
+
+    function openDetail(id) {
+      const c = DETAIL_CONTENT[id];
+      document.getElementById('detailTitle').innerText = c.title;
+      document.getElementById('detailText').innerText = c.text || 'Details coming soon.';
+      document.getElementById('detailFigs').innerHTML = c.figs.length ? c.figs.map(f =>
+        '<figure class="detail-fig"><img src="' + esc(f.file) + '" alt="' + esc(f.caption || f.file) + '" title="Click to enlarge" onclick="openLightbox(this.src, this.alt)">' +
+        '<figcaption>' + esc(f.caption || '') + '</figcaption></figure>').join('')
+        : '<p style="color:var(--text-muted); font-size:0.9rem;">No graphs added yet.</p>';
+      document.getElementById('detailDocs').innerHTML = c.docs.length ? c.docs.map(f =>
+        '<li><a href="' + esc(f.file) + '" target="_blank" rel="noopener">📄 ' + esc(f.name || f.file) + '</a></li>').join('')
+        : '<li style="border-left-color:var(--border-subtle); color:var(--text-muted); font-size:0.9rem;">No documents added yet.</li>';
+      document.getElementById('apList').style.display = 'none';
+      document.getElementById('apDetail').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function closeDetail() {
+      document.getElementById('apDetail').style.display = 'none';
+      document.getElementById('apList').style.display = 'block';
+    }
+
+    /* WORK IN PROGRESS: edit this list to add or change what you are working on now.
+       Copy one whole { ... }, block to add another project. Text goes between the backticks. */
+    const workingItems = [
+      {
+        title: `Investigating the Cytotoxicity and Intestinal Uptake Potential of Iron Formulations in Caco-2 Cells.`,
+        status: `In progress`,
+        period: ``,
+        brief: `The study focuses on quantifying cellular iron uptake, assessing intracellular iron storage through ferritin estimation, and examining the expression of key iron-regulatory genes using PCR.`,
+        details: ``,
+        tags: [`Iron absorption`, `Caco-2 cell lline`],
+        pics: [`working1.jpg`,]
+      },
+      {
+        title: `In Progress`,
+        status: `on Hold`,
+        period: ``,
+        brief: `On Hold`,
+        details: ``,
+        tags: [`Biochemistry`, `Molecular biology`],
+        pics: [`working3.jpg`]
+      }
+    ];
+
+    function wipEsc(t) {
+      return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+    }
+    function renderWorking() {
+      const box = document.getElementById('workingList');
+      if (!box) return;
+      if (!workingItems.length) { box.innerHTML = '<p style="color:var(--text-muted);">Nothing added yet.</p>'; return; }
+      box.innerHTML = workingItems.map(w => {
+        const pics = w.pics || [];
+        const main = '<div class="wip-img-box"><span class="wip-img-ph">📷</span>' +
+          (pics.length ? '<img src="' + wipEsc(pics[0]) + '" alt="' + wipEsc(w.title) + '" title="Click to enlarge" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display=\'none\'">' : '') + '</div>';
+        const thumbs = pics.length > 1 ? '<div class="wip-thumbs">' + pics.slice(1).map(src =>
+          '<img class="wip-thumb" src="' + wipEsc(src) + '" alt="' + wipEsc(w.title) + '" title="Click to enlarge" onclick="openLightbox(this.src, this.alt)" onerror="this.style.display=\'none\'">').join('') + '</div>' : '';
+        const tags = (w.tags || []).map(t => '<span class="pill">' + wipEsc(t) + '</span>').join('');
+        return '<div class="wip-card">' + main + thumbs +
+          '<div class="wip-body">' +
+            (w.status ? '<span class="wip-status">' + wipEsc(w.status) + '</span>' : '') +
+            '<h3 class="wip-title">' + wipEsc(w.title) + '</h3>' +
+            (w.period ? '<div class="wip-period">' + wipEsc(w.period) + '</div>' : '') +
+            '<p class="wip-brief">' + wipEsc(w.brief || '') + '</p>' +
+            (w.details ? '<p class="wip-details">' + wipEsc(w.details) + '</p>' : '') +
+            (tags ? '<div class="wip-tags">' + tags + '</div>' : '') +
+          '</div></div>';
+      }).join('');
+    }
+
+    /* LIGHTBOX */
+    function openLightbox(src, caption) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCap').innerText = caption || '';
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    function openModal(title, text) {
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalBody').innerText = text;
+      document.getElementById('customModal').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('customModal').classList.remove('active');
+    }
+    /* CONTACT FORM: messages are emailed to you.
+       1. Go to https://formspree.io and sign up free with moosaayesha99@gmail.com
+       2. Click "New Form" and copy the form ID from its link (https://formspree.io/f/xyzabcde means the ID is xyzabcde)
+       3. Paste it between the quotes below, commit, then send yourself a test and confirm the first email Formspree sends.
+       Until then, the button opens the visitor's own email app with the message filled in. */
+    const FORMSPREE_ID = 'xnpdyqer';
+    const CONTACT_EMAIL = 'moosaayesha99@gmail.com';
+
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target, btn = document.getElementById('contactBtn'), toast = document.getElementById('toast');
+      const showToast = msg => { toast.innerText = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 4500); };
+      const d = new FormData(form);
+      if (d.get('_gotcha')) return;
+      if (!FORMSPREE_ID) {
+        const body = 'From: ' + d.get('name') + ' (' + d.get('email') + ')\n\n' + d.get('message');
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Portfolio message from ' + d.get('name')) + '&body=' + encodeURIComponent(body);
+        return;
+      }
+      const old = btn.innerText; btn.innerText = 'Sending...'; btn.disabled = true;
+      try {
+        const r = await fetch('https://formspree.io/f/' + FORMSPREE_ID, { method: 'POST', body: d, headers: { 'Accept': 'application/json' } });
+        if (r.ok) { form.reset(); showToast('Thank you! Your message has been sent.'); }
+        else showToast('Sorry, something went wrong. Please email ' + CONTACT_EMAIL + ' directly.');
+      } catch (err) {
+        showToast('Sorry, something went wrong. Please email ' + CONTACT_EMAIL + ' directly.');
+      }
+      btn.innerText = old; btn.disabled = false;
+    }
+  </script>
+</body>
+</html>
